@@ -30,7 +30,7 @@ export async function sendAdminMail(opts: { subject: string; html: string; reply
     method: 'POST',
     headers: { 'api-key': process.env.BREVO_API_KEY!.trim(), 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({
-      sender: { email: process.env.FROM_EMAIL!.trim(), name: 'Green Leaf' },
+      sender: { email: process.env.FROM_EMAIL!.trim(), name: 'Green Leaf Environment Limited' },
       to: parseEmailList(process.env.ADMIN_EMAIL).map((email) => ({ email })),
       ...(opts.replyTo ? { replyTo: { email: opts.replyTo } } : {}),
       subject: opts.subject,
