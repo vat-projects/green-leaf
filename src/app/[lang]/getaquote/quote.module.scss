@@ -1,0 +1,29 @@
+@use 'tokens' as *;
+
+.hero {
+  @include box(1100px);
+  padding: 123px 0 80px;
+
+  @include tablet {
+    max-width: 768px;
+    padding: 90px 0 60px;
+  }
+
+  @include mobile {
+    padding: 60px 20px 40px;
+  }
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 57.6px;
+  letter-spacing: -1.44px;
+  color: $c-white;
+
+  @include tablet {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.9px;
+  }
+}

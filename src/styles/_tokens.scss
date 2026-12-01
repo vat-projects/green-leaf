@@ -1,0 +1,53 @@
+// Design tokens, taken from the old site (Webon theme + Elementor), measured at 1440 / 1024 / 768 / 390.
+// Import in CSS modules with: @use 'tokens' as *;
+
+$c-bg: #1d1d1f; // page background
+$c-footer: #121212;
+$c-box: #303030; // service tabs, panels
+$c-green: #1fa551; // accent
+$c-green-dark: #1d2b24; // "Don't waste time" box
+$c-white: #fff;
+$c-text: #b2b2b2; // lead texts
+$c-muted: #8e9090; // body texts
+$c-line: #222224; // header bottom border
+$c-gray: #4c4c4c;
+
+$f-dm: var(--font-dm-sans), 'DM Sans', sans-serif;
+$f-montserrat: var(--font-montserrat), 'Montserrat', sans-serif;
+$f-roboto: var(--font-roboto), 'Roboto', sans-serif;
+
+$container: 1280px; // widest Elementor box (services, toolkit)
+
+// Breakpoints (Elementor: tablet <= 1024, mobile <= 767)
+$bp-tablet: 1024px;
+$bp-mobile: 767px;
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+/// Centered box with a max width (Elementor boxed section).
+@mixin box($width: $container) {
+  width: 100%;
+  max-width: $width;
+  margin-inline: auto;
+}
+
+/// Small green uppercase label ("SERVICES", "LATEST NEWS", "CONTACT US").
+@mixin eyebrow {
+  font-family: $f-dm;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 4.6px;
+  text-transform: uppercase;
+  color: $c-green;
+}

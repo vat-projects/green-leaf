@@ -1,0 +1,101 @@
+@use 'tokens' as *;
+
+// Styles of the theme shortcode (webon-core frame-slider), measured at 1440 / 1024 / 390.
+.holder {
+  position: relative;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: 43.5%;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  @include tablet {
+    width: 65%;
+  }
+}
+
+.swiper {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s;
+
+  &.ready {
+    opacity: 1;
+  }
+}
+
+.item {
+  position: relative;
+  width: 0 !important;
+  height: 0;
+  margin: 0 -3.82%;
+  padding-left: 50%;
+  padding-top: calc(50% * 550 / 760);
+
+  img {
+    position: absolute;
+    top: -22px; // the frame picture has an antialiased transparent top
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 4%;
+    object-fit: contain;
+    transform: scale(0.786);
+    transition: transform 0.4s ease-out, all 0.3s 0.1s;
+  }
+
+  &:global(.swiper-slide-active) img {
+    top: -28px;
+    transform: scale(0.86);
+  }
+
+  @media (max-width: 1368px) {
+    img {
+      top: -19px;
+    }
+
+    &:global(.swiper-slide-active) img {
+      top: -25px;
+    }
+  }
+
+  @include tablet {
+    margin: 0 3%;
+    padding-top: calc(50% + 50px);
+
+    img {
+      top: -30px;
+      transform: scale(1);
+    }
+
+    &:global(.swiper-slide-active) img {
+      top: -32px;
+      transform: scale(1.28);
+    }
+  }
+
+  @media (max-width: 768px) {
+    &:global(.swiper-slide-active) img {
+      top: -30px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    &:global(.swiper-slide-active) img {
+      top: -28px;
+      transform: scale(1.288);
+    }
+  }
+
+  @media (max-width: 480px) {
+    img {
+      top: -25px;
+    }
+  }
+}

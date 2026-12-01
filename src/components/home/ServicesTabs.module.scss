@@ -1,0 +1,105 @@
+@use 'tokens' as *;
+
+.tabs {
+  display: grid;
+  grid-template-columns: 640px 610px;
+  justify-content: space-between;
+  align-items: stretch;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 22px;
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 32px 40px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: -0.48px;
+    text-align: left;
+    color: $c-white;
+    background: $c-box;
+    border: 0;
+    transition: background-color 0.2s ease-out;
+
+    &:hover {
+      background: #3a3a3a;
+    }
+
+    @include tablet {
+      padding: 32px 21px;
+      font-size: 16px;
+    }
+
+    @include mobile {
+      padding: 12px 20px;
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  .active,
+  .active:hover {
+    background: $c-green;
+  }
+
+  @include mobile {
+    gap: 10px;
+  }
+}
+
+.panel {
+  padding: 61px 60px 25px;
+  background: $c-box;
+  border-top: 5px solid $c-green;
+
+  @include tablet {
+    padding: 40px 30px 25px;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.text,
+.inline {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23.04px;
+  color: $c-white;
+  animation: fade 0.4s ease;
+
+  @include tablet {
+    font-size: 14px;
+    line-height: 20.16px;
+  }
+}
+
+.inline {
+  display: none;
+
+  @include mobile {
+    display: block;
+    padding: 20px;
+    background: $c-box;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

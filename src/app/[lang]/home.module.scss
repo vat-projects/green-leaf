@@ -1,0 +1,605 @@
+@use 'tokens' as *;
+
+// Home page of the old site (Elementor page 2370), measured at 1440 / 1024 / 768 / 390.
+
+.eyebrow {
+  @include eyebrow;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 50.4px;
+  letter-spacing: -1.08px;
+  text-align: center;
+  color: $c-white;
+}
+
+.blockTitle {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 50.6px;
+  letter-spacing: -0.92px;
+  color: $c-white;
+}
+
+.whiteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 167px;
+  height: 43px;
+  font-family: $f-roboto;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 15px;
+  color: #000;
+  background: $c-white;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+
+  &:hover {
+    color: $c-white;
+    background: $c-green;
+  }
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 619px; // 720 with the header
+  padding: 123px 70px 0;
+}
+
+.heroTitle {
+  max-width: 780px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 57.6px;
+  letter-spacing: -1.44px;
+  color: $c-white;
+}
+
+.heroText {
+  max-width: 780px;
+  margin: 21px 0 39px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 21.6px;
+  letter-spacing: -0.54px;
+  color: $c-text;
+}
+
+/* Don't waste time */
+.intro {
+  margin-top: 80px;
+  padding: 0 80px 160px;
+}
+
+.introBox {
+  @include box;
+  display: grid;
+  grid-template-columns: 440px 59px 1px 70px 440px;
+  min-height: 306px;
+  padding: 65px 135px 60px;
+  background: $c-green-dark;
+  border-top: 5px solid $c-green;
+}
+
+.introTitle {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 50.4px;
+  letter-spacing: -1.08px;
+  color: $c-white;
+}
+
+.introLine {
+  grid-column: 3;
+  height: 163px;
+  background: $c-gray;
+}
+
+.introText {
+  grid-column: 5;
+  padding-top: 13px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20.8px;
+  color: $c-muted;
+
+  p + p {
+    margin-top: 20.8px;
+  }
+}
+
+/* Services */
+.services {
+  @include box;
+  padding: 10px 0 180px;
+
+  .sectionTitle {
+    margin: 20px 0 91px;
+  }
+}
+
+/* CRM Management */
+.crm {
+  @include box(1100px);
+  display: flex;
+  justify-content: flex-end;
+  padding: 128px 0 60px;
+}
+
+.crmText {
+  width: 416px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25.92px;
+  color: $c-text;
+
+  p + p {
+    margin-top: 25.92px;
+  }
+}
+
+.crmTitle {
+  margin-bottom: 25px;
+  font-size: 57px;
+  font-weight: 700;
+  line-height: 59.28px;
+  letter-spacing: -1.71px;
+  color: $c-white;
+}
+
+.arrowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 19px;
+  margin-top: 29px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 32px;
+  color: $c-white;
+
+  svg {
+    transition: transform 0.2s ease-out;
+  }
+
+  &:hover svg {
+    transform: translateX(5px);
+  }
+}
+
+/* Columns with the animated dotted line above */
+.values,
+.benefits {
+  @include box(1100px);
+}
+
+.values {
+  padding: 148px 0 120px;
+}
+
+.benefits {
+  padding: 50px 0 123px;
+}
+
+.dots {
+  display: block;
+  width: 1080px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.columns {
+  display: grid;
+  text-align: center;
+
+  h5 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.48px;
+    color: $c-white;
+  }
+
+  p {
+    margin: 11px auto 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 25.92px;
+    color: $c-text;
+  }
+}
+
+.three {
+  // the old columns were unevenly spaced: 267px boxes at 50 / 432 / 798 from the 1100px box
+  grid-template-columns: 267px 115px 267px 99px 267px;
+  margin: 31px 0 0 50px;
+
+  li:nth-child(2) {
+    grid-column: 3;
+  }
+
+  li:nth-child(3) {
+    grid-column: 5;
+  }
+
+  p {
+    margin-top: 11px;
+  }
+}
+
+.roboto {
+  font-family: $f-roboto;
+  font-weight: 400 !important;
+  line-height: 26px !important;
+}
+
+.four {
+  // column centres of the old page: 152 / 420 / 702 / 972 px from the 1100px box
+  grid-template-columns: 268px 275px 276px 270px;
+  margin: 53px 0 0 18px;
+
+  p {
+    max-width: var(--w, 260px);
+  }
+}
+
+/* KYC and KYT Tools */
+.kyc {
+  .sectionTitle {
+    margin-bottom: 91px;
+  }
+}
+
+/* FAQ */
+.faq {
+  @include box(1100px);
+  padding: 44px 0 90px;
+
+  .blockTitle {
+    margin-bottom: 67px;
+  }
+}
+
+/* Toolkit */
+.toolkit {
+  @include box;
+  padding: 50px 0 141px;
+
+  .blockTitle {
+    margin: 0 0 71px 90px;
+  }
+}
+
+/* Build a Business family */
+.family {
+  @include box(1100px);
+  display: grid;
+  grid-template-columns: 338px 674px;
+  justify-content: space-between;
+  align-items: start;
+  padding-bottom: 150px;
+}
+
+.familyImage {
+  width: 338px;
+  height: auto;
+  margin-top: 81px;
+}
+
+.familyText {
+  h2 {
+    margin-bottom: 30px;
+    font-family: $f-montserrat;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 48px;
+    letter-spacing: -1.44px;
+    color: $c-white;
+  }
+
+  p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25.92px;
+    color: $c-muted;
+  }
+
+  p + p {
+    margin-top: 10px;
+  }
+}
+
+.familyNote {
+  margin-top: 56px !important; // the last paragraph of the old text ended with <br><br>
+  padding: 16px 30px 20px 29px;
+  font-family: $f-montserrat;
+  font-size: 18px !important;
+  line-height: 20px !important;
+  letter-spacing: -0.54px;
+  color: $c-green !important;
+  background: $c-green-dark;
+}
+
+
+/* Tablets: the old tablet layout had broken paddings and a one-column toolkit; this is the tidied version
+   (same font sizes as the old page at 1024px). */
+@include tablet {
+  .sectionTitle {
+    font-size: 26px;
+    line-height: 36.4px;
+    letter-spacing: -0.78px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 90px 40px 0;
+  }
+
+  .heroTitle {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.9px;
+  }
+
+  .heroText {
+    margin: 20px 0 54px;
+  }
+
+  .intro {
+    margin-top: 90px;
+    padding: 0 10px 150px;
+  }
+
+  .introBox {
+    grid-template-columns: 1fr 19px 1px 40px 1fr;
+    padding: 50px 30px;
+  }
+
+  .introTitle {
+    font-size: 26px;
+    line-height: 36.4px;
+    letter-spacing: -0.78px;
+  }
+
+  .introText {
+    padding-top: 10px;
+    font-size: 14px;
+    line-height: 18.2px;
+
+    p + p {
+      margin-top: 18.2px;
+    }
+  }
+
+  .services {
+    padding: 10px 10px 150px;
+
+    .sectionTitle {
+      margin: 20px 0 50px;
+    }
+  }
+
+  .crm,
+  .values,
+  .benefits,
+  .faq,
+  .family {
+    max-width: 768px;
+  }
+
+  .crm {
+    padding-top: 0;
+  }
+
+  .crmText {
+    width: 100%;
+  }
+
+  .values {
+    padding: 160px 0 120px;
+  }
+
+  .three,
+  .four {
+    grid-template-columns: 1fr 1fr;
+    gap: 50px 0;
+    margin: 50px 0 0;
+
+    li {
+      grid-column: auto !important;
+    }
+
+    p {
+      max-width: 300px;
+    }
+  }
+
+  .three {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .toolkit {
+    max-width: 788px;
+    padding: 50px 10px 120px;
+
+    .blockTitle {
+      margin: 0 0 50px;
+    }
+  }
+
+  .family {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .familyImage {
+    width: 100%;
+    max-width: 660px;
+    margin: 0;
+  }
+
+}
+
+/* Phones (measured on the old page at 390px) */
+@include mobile {
+  .eyebrow {
+    font-size: 12px;
+    line-height: 10px;
+  }
+
+  .blockTitle {
+    font-size: 22px;
+    line-height: 33px;
+    letter-spacing: -0.44px;
+  }
+
+  .hero {
+    padding: 60px 15px 0;
+  }
+
+  .heroText {
+    margin: 20px 0 35px;
+  }
+
+  .intro {
+    margin-top: 70px;
+    padding: 0 15px 80px;
+  }
+
+  .introBox {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+  }
+
+  .introLine {
+    display: none;
+  }
+
+  .introText {
+    grid-column: 1;
+    padding-top: 60px;
+  }
+
+  .services {
+    padding: 0 15px 80px;
+
+    .sectionTitle {
+      margin: 20px 0 40px;
+    }
+  }
+
+  .crm {
+    padding: 0 20px;
+  }
+
+  .crmTitle {
+    margin-bottom: 15px;
+    font-size: 22px;
+    line-height: 33px;
+    letter-spacing: -0.66px;
+  }
+
+  .crmText {
+    font-size: 14px;
+    line-height: 18px;
+
+    p + p {
+      margin-top: 18px;
+    }
+  }
+
+  .arrowLink {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 26px;
+  }
+
+  .dots {
+    display: none;
+  }
+
+  .values {
+    padding: 50px 20px 80px;
+  }
+
+  .benefits {
+    padding: 30px 20px 80px;
+  }
+
+  .three,
+  .four {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin: 0;
+  }
+
+  .columns {
+    h5 {
+      font-size: 18px;
+      line-height: 22.5px;
+      letter-spacing: -0.36px;
+    }
+
+    p {
+      margin-top: 10px !important;
+      font-size: 14px;
+      line-height: 18px !important;
+    }
+  }
+
+  .kyc .sectionTitle {
+    margin-bottom: 20px;
+  }
+
+  .faq {
+    padding: 20px 0 60px;
+
+    .blockTitle {
+      margin: 0 20px 25px;
+    }
+  }
+
+  .toolkit {
+    padding: 30px 10px 80px;
+
+    .blockTitle {
+      margin: 0 10px 20px;
+    }
+  }
+
+  .family {
+    padding: 0 20px 80px;
+    gap: 30px;
+  }
+
+  .familyImage {
+    max-width: 302px;
+  }
+
+  .familyText {
+    h2 {
+      margin-bottom: 20px;
+      font-size: 18px;
+      line-height: 38px;
+      letter-spacing: -0.54px;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 17.28px;
+    }
+  }
+
+  .familyNote {
+    margin-top: 40px !important;
+    font-size: 12px !important;
+    letter-spacing: -0.36px;
+  }
+
+}

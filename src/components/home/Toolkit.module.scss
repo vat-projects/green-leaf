@@ -1,0 +1,278 @@
+@use 'tokens' as *;
+
+// "Toolkit we use": featured World-Check row and the 4-column grid of tool cards (measured at 1440).
+.featured {
+  display: grid;
+  grid-template-columns: 513px 548px;
+  column-gap: 27px;
+  align-items: start;
+  margin: 0 0 60px 100px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    margin: 0 0 60px;
+  }
+}
+
+.featuredImage,
+.card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.featuredImage {
+  margin-top: 17px;
+
+  @include tablet {
+    margin: 0 0 30px;
+  }
+
+  @include mobile {
+    margin-bottom: 20px;
+  }
+}
+
+.latest {
+  @include eyebrow;
+
+  @include mobile {
+    font-size: 12px;
+    line-height: 10px;
+  }
+}
+
+.featuredTitle {
+  margin-top: 5px;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 51.84px;
+  color: $c-white;
+
+  @include mobile {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  button {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+}
+
+.teaser {
+  max-width: 517px;
+  margin-top: 21px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 31.68px;
+  color: $c-muted;
+
+  @include mobile {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+.readMore {
+  width: 163px;
+  height: 43px;
+  margin-top: 31px;
+  font-family: $f-roboto;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 15px;
+  color: #000;
+  background: $c-white;
+  border: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 51px;
+
+  @include tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    row-gap: 20px;
+  }
+}
+
+.name {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.44px;
+  color: $c-white;
+
+  @include mobile {
+    margin-top: 6px;
+    font-size: 16px;
+    letter-spacing: -0.32px;
+  }
+}
+
+// Popup: dark overlay, 790px white box
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  border: 0;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  &[open] {
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.box {
+  position: relative;
+  width: 790px;
+  max-width: 100%;
+  min-height: 100%;
+  margin: 0 auto;
+  background: $c-white;
+  box-shadow: 2px 8px 23px 3px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  padding: 0;
+  line-height: 0;
+  color: $c-white;
+  background: none;
+  border: 0;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.head {
+  // logo centred at its natural size in a 230px green band
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  padding: 64px 80px;
+
+  @include mobile {
+    padding: 40px 30px;
+  }
+
+  background: $c-green;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.body {
+  display: flow-root;
+  padding: 54px 80px 60px;
+  color: $c-gray;
+
+  @include mobile {
+    padding: 40px 30px;
+  }
+}
+
+.editor {
+  margin-bottom: 40px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 25.92px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h6 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 23px;
+    color: $c-bg;
+  }
+
+  p,
+  ul,
+  ol {
+    margin-bottom: 10px;
+  }
+
+  ul {
+    padding-left: 25px;
+    line-height: 23px;
+    list-style: disc;
+  }
+
+  ol {
+    padding-left: 25px;
+    list-style: decimal;
+  }
+
+  b,
+  strong {
+    font-weight: 700;
+  }
+}
+
+.heading {
+  margin: 50px 0 20px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 30px;
+  color: $c-bg;
+}
+
+.product {
+  margin-bottom: 40px;
+  padding: 16px 30px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  color: $c-white;
+  background: $c-green;
+}

@@ -1,0 +1,74 @@
+@use 'tokens' as *;
+
+.wrap {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 720px;
+  padding: 100px 15px;
+  color: $c-white;
+  text-align: center;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: $c-green;
+}
+
+.code {
+  margin-top: 10px;
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -5px;
+}
+
+.text {
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 14px 36px;
+  background: $c-white;
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: $c-green;
+    color: $c-white;
+  }
+}
+
+@include mobile {
+  .wrap {
+    min-height: 560px;
+    padding-top: 130px;
+  }
+
+  .code {
+    font-size: 120px;
+    letter-spacing: -3px;
+  }
+
+  .text {
+    font-size: 17px;
+  }
+}

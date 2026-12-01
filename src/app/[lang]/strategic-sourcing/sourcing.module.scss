@@ -1,0 +1,423 @@
+@use 'tokens' as *;
+
+// Strategic Sourcing page of the old site, measured at 1440 / 1024 / 390.
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20.8px;
+  color: $c-muted;
+}
+
+/* Hero: the header lies over it, green stripes picture top right */
+.hero {
+  min-height: 700px; // the header lies over its top
+  margin-top: -101px;
+  padding: 200px 70px 100px;
+  background: url('/images/gl/ss/Group-80303.png') no-repeat 100% 0;
+
+  @include tablet {
+    min-height: 0;
+    margin-top: 0;
+    padding: 160px 40px 100px;
+    background-size: 70% auto;
+  }
+
+  @include mobile {
+    padding: 140px 20px 70px;
+  }
+}
+
+.heroTitle {
+  max-width: 650px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 57.6px;
+  letter-spacing: -1.44px;
+  color: $c-white;
+
+  @include tablet {
+    font-size: 26px;
+    line-height: 31.2px;
+    letter-spacing: -0.78px;
+  }
+}
+
+.heroText {
+  @extend .text;
+  max-width: 650px;
+  margin-top: 60px;
+
+  @include tablet {
+    max-width: 594px;
+    margin-top: 60px;
+    font-size: 14px;
+    line-height: 18.2px;
+  }
+}
+
+/* The four steps */
+.four {
+  @include box(1100px);
+  display: grid;
+  grid-template-columns: 550px 490px;
+  justify-content: space-between;
+  align-items: start;
+
+  @include tablet {
+    max-width: 768px;
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  @include mobile {
+    padding: 0 20px;
+  }
+}
+
+.fourLeft {
+  min-height: 662px;
+  padding: 20px 60px 20px 0;
+  border-right: 2px solid #343435;
+
+  @include tablet {
+    min-height: 0;
+    padding: 0;
+    border-right: 0;
+  }
+}
+
+.fourTitle {
+  margin-top: 20px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 43.2px;
+  letter-spacing: -1.08px;
+  color: $c-white;
+
+  @include tablet {
+    font-size: 26px;
+    line-height: 31.2px;
+    letter-spacing: -0.78px;
+  }
+}
+
+.dots {
+  display: grid;
+  gap: 45px;
+  margin-top: 70px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 25.92px;
+    color: $c-white;
+  }
+
+  @include tablet {
+    margin-top: 60px;
+  }
+
+  @include mobile {
+    gap: 16px;
+    margin-top: 28px;
+
+    img {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+.fourText {
+  @extend .text;
+  margin-top: 15px;
+  line-height: 22.4px;
+
+  @include tablet {
+    margin-top: 0;
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+}
+
+/* Seven steps */
+.seven {
+  @include box(1100px);
+  padding: 220px 0 200px;
+
+  @include tablet {
+    max-width: 1004px;
+    padding: 200px 0 150px;
+  }
+
+  @include mobile {
+    padding: 80px 15px 100px;
+  }
+}
+
+.sevenTitle {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 51.84px;
+  text-align: center;
+  color: $c-white;
+
+  @include mobile {
+    font-size: 29px;
+    line-height: 41.76px;
+  }
+}
+
+.sevenSub {
+  @extend .text;
+  margin-top: 30px;
+  text-align: center;
+
+  @include tablet {
+    font-size: 14px;
+    line-height: 18.2px;
+  }
+}
+
+.sevenCols {
+  display: grid;
+  grid-template-columns: 550px 550px;
+  align-items: stretch;
+  margin-top: 95px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    max-width: 768px;
+    margin-inline: auto;
+  }
+}
+
+.steps {
+  display: grid;
+  gap: 30px;
+  padding: 26px 60px 20px 30px;
+  border-left: 1px solid $c-green;
+
+  li {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: center;
+    column-gap: 18px;
+    min-height: 70px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20.8px;
+    color: $c-white;
+  }
+
+  img {
+    justify-self: center;
+  }
+
+  @include mobile {
+    gap: 20px;
+    padding: 20px 10px 20px 15px;
+
+    li {
+      grid-template-columns: 54px 1fr;
+      column-gap: 12px;
+      font-size: 14px;
+      line-height: 18.2px;
+    }
+
+    img {
+      width: 40px;
+      height: auto;
+    }
+  }
+}
+
+.benefits {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  color: $c-muted;
+  background: $c-green-dark;
+  border-left: 1px solid $c-green;
+
+  @include tablet {
+    padding: 40px 30px;
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+}
+
+.advantage {
+  margin-bottom: 40px;
+  font-weight: 500;
+  line-height: 20.8px;
+  color: $c-white;
+
+  @include tablet {
+    line-height: 18.2px;
+  }
+}
+
+/* Procurement VS Strategic sourcing */
+.band {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  align-items: center;
+  height: 100px;
+  background:
+    url('/images/gl/ss/Group-80304.png') no-repeat 0 50% / 45% auto,
+    url('/images/gl/ss/Group-80305.png') no-repeat 100% 50% / 45% auto;
+
+  h2 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 50.4px;
+    letter-spacing: -1.08px;
+    text-align: center;
+    color: $c-white;
+  }
+
+  h2:first-child {
+    padding-left: 160px;
+  }
+
+  h2:last-child {
+    padding-right: 160px;
+  }
+
+  @include tablet {
+    height: 76px;
+
+    h2 {
+      font-size: 26px;
+      line-height: 36.4px;
+    }
+
+    h2:first-child,
+    h2:last-child {
+      padding: 0 20px;
+    }
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.vs {
+  justify-self: center;
+}
+
+.versusTexts {
+  display: grid;
+  grid-template-columns: 431px 428px;
+  column-gap: 194px;
+  max-width: 1060px;
+  margin: 40px auto 0;
+  padding-right: 7px;
+
+  p {
+    @extend .text;
+    text-align: center;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 142px;
+    max-width: none;
+    margin: 20px 27px 0 20px;
+    padding: 0;
+
+    p {
+      font-size: 14px;
+      line-height: 18.2px;
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 80px;
+    margin: 0;
+  }
+}
+
+.mobileTitle {
+  display: none;
+
+  @include mobile {
+    display: block;
+    margin-bottom: 25px;
+    padding: 10px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 36.4px;
+    letter-spacing: -0.78px;
+    text-align: center;
+    color: $c-white;
+    background: $c-green-dark;
+  }
+}
+
+/* Software products */
+.software {
+  padding: 210px 0 205px;
+
+  @include tablet {
+    padding: 150px 10px;
+  }
+
+  @include mobile {
+    padding: 100px 15px;
+  }
+}
+
+.softwareBox {
+  @include box(1120px);
+  padding: 65px 65px 70px;
+  text-align: center;
+  background: $c-green-dark;
+  border-top: 5px solid $c-green;
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 50.4px;
+    letter-spacing: -1.08px;
+    color: $c-white;
+  }
+
+  p {
+    @extend .text;
+  }
+
+  @include tablet {
+    padding: 50px 30px;
+
+    h2 {
+      font-size: 26px;
+      line-height: 36.4px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 18.2px;
+    }
+  }
+
+  @include mobile {
+    padding: 50px 20px;
+  }
+}

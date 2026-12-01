@@ -1,0 +1,56 @@
+@use 'tokens' as *;
+
+// Legal pages of the old site: white background, 1120px text column, measured at 1440 / 1024 / 390.
+.page {
+  padding: 150px 15px 144px;
+  background: $c-white;
+
+  @include tablet {
+    padding: 100px 20px;
+  }
+
+  @include mobile {
+    padding: 60px 20px;
+  }
+}
+
+.text {
+  @include box(1120px);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23.04px;
+  color: #7a7a7a;
+
+  p {
+    margin-bottom: 10px;
+  }
+
+  a {
+    color: #000;
+  }
+
+  b,
+  strong {
+    font-weight: 700;
+  }
+
+  ol,
+  ul {
+    margin-bottom: 24px;
+    line-height: 25.92px;
+    list-style-position: inside;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  @include mobile {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

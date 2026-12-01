@@ -1,0 +1,113 @@
+@use 'tokens' as *;
+
+.item {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  transition: border-color 0.2s;
+
+  &.open {
+    border-top-color: $c-green;
+  }
+}
+
+.title button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 98px;
+  padding: 28px 40px 28px 95px;
+  text-align: left;
+  color: $c-white;
+  background: none;
+  border: 0;
+
+  @include mobile {
+    min-height: 0;
+    padding: 12px 20px 12px 48px;
+  }
+}
+
+.num {
+  position: absolute;
+  top: 37px;
+  left: 40px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 22px;
+  color: $c-green;
+
+  @include mobile {
+    top: 15px;
+    left: 8px;
+    font-size: 14px;
+    line-height: 14px;
+  }
+}
+
+.q {
+  flex: 1;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 41.92px;
+  letter-spacing: -0.64px;
+  transition: color 0.2s;
+
+  .open & {
+    color: $c-green;
+  }
+
+  @include mobile {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+.mark {
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+.vertical {
+  transition: transform 0.2s;
+  transform-origin: center;
+
+  .open & {
+    transform: scaleY(0);
+  }
+}
+
+.content {
+  padding: 11px 40px 28px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 25.92px;
+  color: $c-muted;
+
+  @include mobile {
+    padding: 0 20px 20px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  ul,
+  ol {
+    margin-bottom: 27px;
+    list-style-position: inside;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  b {
+    font-weight: 700;
+  }
+}
+
+.gap {
+  height: 25.92px;
+}

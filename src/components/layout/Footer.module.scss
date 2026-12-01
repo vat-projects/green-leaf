@@ -1,0 +1,145 @@
+@use 'tokens' as *;
+
+// Footer of the old site (Elementor template), measured at 1440 / 1024 / 768 / 390.
+.footer {
+  background: $c-footer;
+}
+
+.top {
+  @include box(1100px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  padding: 60px 0 40px;
+}
+
+.logo {
+  width: 165px;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin: 6px 0 0 38px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: $c-white;
+
+  img {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  span {
+    max-width: 185px;
+  }
+}
+
+.linkedin {
+  justify-self: end;
+  margin-top: -5px;
+
+  img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.bottom {
+  @include box(1100px);
+  padding: 35px 0 53px;
+  border-top: 2px solid #2a2a2a;
+  text-align: center;
+
+  ul {
+    display: flex;
+    justify-content: center;
+  }
+
+  a {
+    display: block;
+    padding: 13px 20px;
+    font-family: $f-montserrat;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    color: $c-white;
+  }
+}
+
+.copy {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 9px;
+  color: $c-muted;
+}
+
+@include tablet {
+  .top,
+  .bottom {
+    max-width: 768px;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .item {
+    margin: 0 0 0 60px;
+  }
+
+  .linkedin {
+    justify-self: start;
+    margin: 0 0 0 60px;
+  }
+}
+
+@include mobile {
+  .top {
+    justify-items: center;
+    gap: 30px;
+    padding: 60px 20px 40px;
+    text-align: center;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 0;
+
+    span {
+      max-width: none;
+    }
+  }
+
+  .linkedin {
+    justify-self: center;
+    margin: 0;
+  }
+
+  .bottom {
+    padding: 30px 20px 22px;
+
+    ul {
+      flex-wrap: wrap;
+    }
+
+    a {
+      padding: 7px 20px;
+    }
+  }
+
+  .copy {
+    line-height: 14px;
+  }
+}

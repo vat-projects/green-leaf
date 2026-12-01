@@ -1,0 +1,109 @@
+@use 'tokens' as *;
+
+// Contact Form 7 of the old site (Webon "custom contact form"): underlined fields, green submit button.
+.field {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 10px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 23px;
+  color: $c-white;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #dbdbdb;
+  border-radius: 0;
+  outline: none;
+
+  @include mobile {
+    padding-bottom: 5px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  &::placeholder {
+    color: $c-muted;
+    opacity: 1;
+  }
+
+  &[aria-invalid='true'] {
+    border-bottom-color: #dc3232;
+  }
+}
+
+.textarea {
+  height: 35px;
+  min-height: 35px;
+
+  @include mobile {
+    height: 55px;
+  }
+
+  resize: vertical;
+}
+
+.error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  color: #dc3232;
+}
+
+.submit {
+  margin-top: 26px; // the old form had an empty line before the button
+  padding: 5px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 32px;
+  color: #000;
+  background: $c-green;
+  border: 0;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+
+  &:hover {
+    color: $c-bg;
+    background: $c-white;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+
+  @include mobile {
+    display: block;
+    margin-inline: auto;
+  }
+}
+
+.status {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 22px;
+  color: #dc3232;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ok {
+  color: $c-green;
+}
+
+// Honeypot field: off-screen for people, still in the form for bots
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

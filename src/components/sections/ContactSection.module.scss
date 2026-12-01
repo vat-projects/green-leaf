@@ -1,0 +1,66 @@
+@use 'tokens' as *;
+
+.contacts {
+  @include box(1100px);
+  display: grid;
+  grid-template-columns: 425px 614px;
+  justify-content: space-between;
+  padding-bottom: 150px;
+
+  @include tablet {
+    max-width: 768px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @include mobile {
+    padding: 0 20px 80px;
+    gap: 30px;
+  }
+}
+
+// the left column had a 2px divider on its right
+.left {
+  min-height: 335px;
+  border-right: 2px solid #343435;
+
+  @include tablet {
+    min-height: 0;
+    border-right: 0;
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+
+  @include mobile {
+    font-size: 12px;
+    line-height: 10px;
+  }
+}
+
+.title {
+  max-width: 378px;
+  margin-top: 20px;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 41px;
+  color: $c-white;
+
+  @include tablet {
+    max-width: none;
+  }
+
+  @include mobile {
+    font-size: 18px;
+    line-height: 24.3px;
+  }
+}
+
+.form {
+  margin-top: 9px;
+
+  @include tablet {
+    margin-top: 0;
+  }
+}
